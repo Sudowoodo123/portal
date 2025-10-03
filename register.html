@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .register-box {
+      background: rgba(0,0,0,0.05);
+      padding: 30px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .register-box h2 {
+      margin-bottom: 20px;
+    }
+    .register-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 2px solid #aaa;
+      border-radius: 25px;
+      font-size: 14px;
+      outline: none;
+    }
+    .register-box button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #3498db;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+    .register-box button:hover {
+      background: #2980b9;
+    }
+    .back-login {
+      margin-top: 15px;
+      display: block;
+      font-size: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .back-login:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="light">
+
+  <main style="display:flex;justify-content:center;align-items:center;height:100vh;">
+    <div class="register-box">
+      <h2>Create Account</h2>
+      <form onsubmit="return registerUser(event)">
+        <input type="text" id="regStudentNo" placeholder="Student No." required>
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <button type="submit">Create Account</button>
+      </form>
+      <a href="login.html" class="back-login">← Back to Login</a>
+    </div>
+  </main>
+
+  <script>
+    const savedTheme2 = localStorage.getItem('theme');
+    if (savedTheme2) document.body.className = savedTheme2;
+
+    function registerUser(event) {
+      event.preventDefault();
+      const studentNo = document.getElementById('regStudentNo').value;
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return false;
+      }
+
+      const users = JSON.parse(localStorage.getItem("users")) || {};
+      if (users[studentNo]) {
+        alert("Student No. already exists!");
+        return false;
+      }
+
+      users[studentNo] = password;
+      localStorage.setItem("users", JSON.stringify(users));
+      alert("Account created! Please login.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
